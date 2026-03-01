@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fondo con círculos decorativos (se animan por CSS) -->
+    <div class="bg-decoracion">
+        <div class="circulo circulo-1"></div>
+        <div class="circulo circulo-2"></div>
+        <div class="circulo circulo-3"></div>
+    </div>
+
+    <!-- Tarjeta principal -->
+    <div class="card">
+
+        <!-- Encabezado de la app -->
+        <div class="app-header">
+            <span class="app-icono">🌤</span>
+            <h2 class="app-nombre">WeatherApp</h2>
+        </div>
+
+        <!-- Barra de búsqueda -->
+        <div class="search-bar">
+            <input
+                type="text"
+                placeholder="Buscar ciudad..."
+                spellcheck="false"
+                aria-label="Ciudad"
+                id="inputCiudad"
+            >
+            <button id="btnBuscar" aria-label="Buscar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div class="error" id="mensajeError" style="display:none;">
+            <span class="error-icono">⚠</span>
+            <p>Ciudad no encontrada. Verifica el nombre e intenta de nuevo.</p>
+        </div>
+
+        <!-- Sección de resultados del clima -->
+        <div class="weather" id="resultadoClima" style="display:none;">
+
+            <!-- Icono del clima desde la API -->
+            <img src="" alt="Icono del clima" class="weather-icon" id="weatherIcon">
+
+            <!-- Temperatura y ciudad -->
+            <h1 class="temp" id="temperatura">--°C</h1>
+            <h2 class="city" id="ciudad">--</h2>
+            <p class="descripcion" id="descripcion">--</p>
+
+            <!-- Detalles extras -->
+            <div class="details">
+
+                <div class="detail-item">
+                    <div class="detail-icono">💧</div>
+                    <div class="detail-info">
+                        <p class="detail-valor humidity" id="humedad">--%</p>
+                        <p class="detail-label">Humedad</p>
+                    </div>
+                </div>
+
+                <div class="detail-separador"></div>
+
+                <div class="detail-item">
+                    <div class="detail-icono">💨</div>
+                    <div class="detail-info">
+                        <p class="detail-valor wind" id="viento">-- km/h</p>
+                        <p class="detail-label">Viento</p>
+                    </div>
+                </div>
+
+                <div class="detail-separador"></div>
+
+                <div class="detail-item">
+                    <div class="detail-icono">🌡</div>
+                    <div class="detail-info">
+                        <p class="detail-valor" id="sensacion">--°C</p>
+                        <p class="detail-label">Sensación</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pie de la tarjeta con país y hora -->
+            <div class="clima-footer">
+                <span id="pais-nombre">--</span>
+                <span id="hora-actual">--:--</span>
+            </div>
+
+        </div>
+
+        <!-- Loading spinner -->
+        <div class="loading" id="cargando" style="display:none;">
+            <div class="spinner"></div>
+            <p>Consultando clima...</p>
+        </div>
+
+    </div>
+
+    <!-- Script al final del body para que el DOM ya exista -->
+    <script src="app.js"></script>
+
+</body>
+</html>
+

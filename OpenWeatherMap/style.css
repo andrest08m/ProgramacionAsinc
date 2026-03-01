@@ -1,0 +1,347 @@
+
+/* ── VARIABLES ─────────────────────────────────────────────── */
+:root {
+    --azul-oscuro:   #0f1b35;
+    --azul-medio:    #1a2f5a;
+    --azul-card:     #1e3a6e;
+    --azul-claro:    #2d5aa0;
+    --acento:        #4fc3f7;
+    --acento-2:      #81d4fa;
+    --blanco:        #ffffff;
+    --blanco-80:     rgba(255,255,255,0.8);
+    --blanco-40:     rgba(255,255,255,0.4);
+    --blanco-10:     rgba(255,255,255,0.1);
+    --blanco-06:     rgba(255,255,255,0.06);
+    --sombra:        0 25px 60px rgba(0,0,0,0.5);
+    --radio-grande:  24px;
+    --radio-medio:   16px;
+    --radio-small:   10px;
+    --transicion:    0.3s ease;
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── BODY ───────────────────────────────────────────────────── */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--azul-oscuro);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ── FONDO DECORATIVO ───────────────────────────────────────── */
+.bg-decoracion {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Círculos de fondo animados */
+.circulo {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.07;
+}
+
+.circulo-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--acento), transparent 70%);
+    top: -200px; left: -200px;
+    animation: flotar 8s ease-in-out infinite;
+}
+
+.circulo-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #a78bfa, transparent 70%);
+    bottom: -100px; right: -100px;
+    animation: flotar 10s ease-in-out infinite reverse;
+}
+
+.circulo-3 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, var(--acento-2), transparent 70%);
+    top: 50%; right: 15%;
+    animation: flotar 6s ease-in-out infinite 2s;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ── CARD PRINCIPAL ─────────────────────────────────────────── */
+.card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(145deg, var(--azul-card), var(--azul-medio));
+    border: 1px solid var(--blanco-10);
+    border-radius: var(--radio-grande);
+    padding: 32px 28px;
+    box-shadow: var(--sombra);
+    /* Efecto cristal */
+    backdrop-filter: blur(10px);
+    color: var(--blanco);
+}
+
+/* ── HEADER DE LA APP ───────────────────────────────────────── */
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.app-icono {
+    font-size: 1.6rem;
+}
+
+.app-nombre {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--blanco-80);
+}
+
+/* ── BARRA DE BÚSQUEDA ──────────────────────────────────────── */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    background: var(--blanco-10);
+    border: 1px solid var(--blanco-10);
+    border-radius: var(--radio-small);
+    color: var(--blanco);
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transicion), background var(--transicion);
+}
+
+.search-bar input::placeholder {
+    color: var(--blanco-40);
+}
+
+/* Al enfocar el input se resalta con el color acento */
+.search-bar input:focus {
+    border-color: var(--acento);
+    background: rgba(79, 195, 247, 0.08);
+}
+
+.search-bar button {
+    background: var(--acento);
+    border: none;
+    border-radius: var(--radio-small);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--azul-oscuro);
+    flex-shrink: 0;
+    transition: background var(--transicion), transform 0.15s;
+}
+
+.search-bar button:hover {
+    background: var(--acento-2);
+    transform: scale(1.06);
+}
+
+.search-bar button:active {
+    transform: scale(0.96);
+}
+
+/* ── MENSAJE DE ERROR ───────────────────────────────────────── */
+.error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radio-small);
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    animation: sacudir 0.4s ease;
+}
+
+@keyframes sacudir {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
+
+.error-icono {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.error p {
+    font-size: 0.82rem;
+    color: #fca5a5;
+    line-height: 1.4;
+}
+
+/* ── LOADING ────────────────────────────────────────────────── */
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--blanco-80);
+}
+
+.spinner {
+    width: 44px; height: 44px;
+    border: 3px solid var(--blanco-10);
+    border-top-color: var(--acento);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+    margin: 0 auto 14px;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 0.85rem;
+    color: var(--blanco-40);
+    letter-spacing: 1px;
+}
+
+/* ── SECCIÓN DE RESULTADOS ──────────────────────────────────── */
+.weather {
+    text-align: center;
+    animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Icono del clima (viene de la API de OpenWeatherMap) */
+.weather-icon {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 16px rgba(79,195,247,0.4));
+    margin-bottom: 4px;
+}
+
+/* Temperatura grande */
+.temp {
+    font-size: 72px;
+    font-weight: 200;
+    letter-spacing: -3px;
+    line-height: 1;
+    color: var(--blanco);
+    margin-bottom: 4px;
+}
+
+.city {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--blanco);
+    margin-bottom: 4px;
+}
+
+.descripcion {
+    font-size: 0.9rem;
+    color: var(--acento);
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--blanco-06);
+    border: 1px solid var(--blanco-10);
+    border-radius: var(--radio-medio);
+    padding: 18px 16px;
+    margin-bottom: 20px;
+    gap: 8px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: center;
+}
+
+.detail-separador {
+    width: 1px;
+    height: 40px;
+    background: var(--blanco-10);
+    flex-shrink: 0;
+}
+
+.detail-icono {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.detail-info {
+    text-align: left;
+}
+
+.detail-valor {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--blanco);
+    line-height: 1.2;
+}
+
+.detail-label {
+    font-size: 0.68rem;
+    color: var(--blanco-40);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.clima-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--blanco-10);
+    font-size: 0.75rem;
+    color: var(--blanco-40);
+    letter-spacing: 1px;
+}
+@media (max-width: 460px) {
+    .card {
+        padding: 24px 20px;
+    }
+
+    .temp {
+        font-size: 56px;
+    }
+
+    .city {
+        font-size: 1.3rem;
+    }
+
+    .detail-valor {
+        font-size: 0.88rem;
+    }
+}
